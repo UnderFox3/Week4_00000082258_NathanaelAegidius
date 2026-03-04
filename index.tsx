@@ -1,30 +1,36 @@
-import { ScrollView } from 'react-native';
+import { ScrollView, View, Text, Image } from 'react-native';
+import { Stack } from 'expo-router';
 import { Card, Avatar, Button } from 'react-native-paper';
 import userData from "../data.json";
-import { User } from './types';
 
-interface HomeScreenProps {
-    disabled?: boolean;
-}
+export default function HomeScreen() {
+    return (
+        <>
+            <Stack.Screen options={{ title: "User List" }} />
 
-export default function HomeScreen({ disabled = false }: HomeScreenProps) {
-    const users: User[] = userData;
-
-    return(
-        <ScrollView style={{ padding: 20 }}>
-            {users.map((user, index) => (
-                <Card key={index} style={{ marginBottom: 10 }}>
-                    <Card.Title title={user.name} subtitle={user.email}
-                    left={(props) => (
-                        <Avatar.Image {...props} size={48} source={{ uri: user.photo_url }} />
-                    )} />
-                    <Card.Actions>
-                        <Button mode='contained' disabled={disabled} onPress={() => console.log(`Viewing ${user.name}`)}>
-                            View Profile
-                        </Button>
-                    </Card.Actions>
-                </Card>
-            ))}
-        </ScrollView>
+            <ScrollView style={{ padding: 20 }}>
+                {userData.map((users, index) => (
+                    <Card style={{ marginBottom: 10 }} key={index}>
+                        <Card.Title
+                            title={users.name}
+                            subtitle={users.email}
+                            left={(props) => (
+                                <Avatar.Image
+                                    {...props}
+                                    size={48}
+                                    source={{ uri: users.photo_url }}
+                                />
+                            )}
+                        />
+                        <Card.Actions>
+                            <Button
+                                mode='contained'
+                                onPress={() => console.log(`Viewing ${users.name}`)}
+                            >View Profile</Button>
+                        </Card.Actions>
+                    </Card>
+                ))}
+            </ScrollView>
+        </>
     );
 }
